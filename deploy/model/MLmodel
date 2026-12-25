@@ -1,0 +1,25 @@
+artifact_path: file:C:/Users/AL-MAKKAH/OneDrive/Kinza Jahanzeb/Semester 3/Programming
+  for AI/Solar Power Optuna/mlruns/1/models/m-3d9e55e47d874a93922562c7d43b0e29/artifacts
+flavors:
+  python_function:
+    code: code
+    config:
+      device: null
+    data: data
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.pytorch
+    pickle_module_name: mlflow.pytorch.pickle_module
+    python_version: 3.14.6
+  pytorch:
+    code: code
+    model_data: data
+    pytorch_version: 2.16.0+cpu
+mlflow_version: 3.19.0
+model_id: m-3d9e55e47d874a93922562c7d43b0e29
+model_size_bytes: 26916
+model_uuid: m-3d9e55e47d874a93922562c7d43b0e29
+prompts: null
+run_id: 9f717ffe9af542efbd5fe87aca0b5a9b
+utc_time_created: '2026-12-25 04:17:50.142662'

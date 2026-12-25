@@ -13,7 +13,18 @@ mlflow.set_tracking_uri("sqlite:///mlflow.db")
 
 @st.cache_resource
 def get_model(uri):
-    return mlflow.pytorch.load_model(uri).eval()
+    try:                                # on the training laptop: straight from MLflow
+        return mlflow.pytorch.load_model(uri).eval()
+    except Exception:                   # online: the exported copy of the same logged model
+        return mlflow.pytorch.load_model("deploy/model").eval()
+
+@st.cache_data
+def get_runs():
+    try:
+        table = mlflow.search_runs(experiment_names=["solar_forecaster"])
+    except Exception:
+        table = pd.DataFrame()
+    return table if len(table) else pd.read_csv("deploy/runs.csv")
 
 @st.cache_data
 def get_all():
@@ -112,7 +123,7 @@ with results:
     st.write("Best settings", summary["best_params"])
 
 with runs:
-    table = mlflow.search_runs(experiment_names=["solar_forecaster"])
+    table = get_runs()
     keep = [c for c in table.columns if c == "tags.mlflow.runName" or c.startswith(("params.", "metrics."))]
     st.dataframe(table[keep])
     st.code("mlflow ui --backend-store-uri sqlite:///mlflow.db", language="bash")
