@@ -1,0 +1,8 @@
+torch
+mlflow>=3
+optuna
+pandas
+numpy
+matplotlib
+streamlit>=1.40
+plotly
